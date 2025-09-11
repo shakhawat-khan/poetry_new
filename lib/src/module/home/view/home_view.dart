@@ -5,6 +5,8 @@ import 'package:poetry/src/components/all_author_list.dart';
 import 'package:poetry/src/module/author_poem_list/provider/author_poem_list_provider.dart';
 import 'package:poetry/src/module/author_poem_list/view/author_poem_list_view.dart';
 import 'package:poetry/src/module/home/provider/home_provider.dart';
+import 'package:poetry/src/module/search_poem/view/search_poem_view.dart';
+import 'package:poetry/src/provider/global_provider.dart';
 import 'package:poetry/src/utils/app_sizer.dart';
 
 class Home extends ConsumerWidget {
@@ -15,16 +17,36 @@ class Home extends ConsumerWidget {
     return SafeArea(
       child: Scaffold(
         appBar: AppBar(
-          elevation: 0,
-          backgroundColor: Colors.white,
           title: const Text(
             'Poetry Hub',
             style: TextStyle(
               fontWeight: FontWeight.bold,
-              color: Colors.black,
             ),
           ),
           centerTitle: true,
+          actions: [
+            Consumer(
+              builder: (context, ref, _) {
+                // Watch the themeModeProvider
+                final currentThemeMode = ref.watch(themeModeProvider);
+
+                return IconButton(
+                  icon: Icon(
+                    currentThemeMode == ThemeMode.dark
+                        ? Icons.dark_mode
+                        : Icons.light_mode,
+                  ),
+                  onPressed: () {
+                    // Toggle the theme
+                    ref.read(themeModeProvider.notifier).state =
+                        currentThemeMode == ThemeMode.dark
+                            ? ThemeMode.light
+                            : ThemeMode.dark;
+                  },
+                );
+              },
+            ),
+          ],
         ),
         drawer: Drawer(
           child: ListView(
@@ -89,6 +111,11 @@ class Home extends ConsumerWidget {
                 title: const Text("Search Poem"),
                 onTap: () {
                   // Navigator.pushNamed(context, '/search');
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => SearchPoem(),
+                      ));
                 },
               ),
               // ListTile(

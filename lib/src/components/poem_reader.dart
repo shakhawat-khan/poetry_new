@@ -81,8 +81,10 @@ class _PoemAudioReaderPageState extends State<PoemAudioReaderPage> {
   }
 
   void _resumeReading() async {
-    _flutterTts.continueHandler?.call();
-    setState(() => _isPaused = false);
+    if (_currentLine >= 0 && _currentLine < widget.lines.length) {
+      await _flutterTts.speak(widget.lines[_currentLine]);
+      setState(() => _isPaused = false);
+    }
   }
 
   void _stopReading() {
@@ -209,7 +211,7 @@ class _PoemAudioReaderPageState extends State<PoemAudioReaderPage> {
                       if (_isPlaying && !_isPaused) {
                         _pauseReading();
                       } else if (_isPaused) {
-                        _resumeReading();
+                        _resumeReading(); // ✅ now manually resumes
                       } else {
                         _startReading();
                       }

@@ -1,7 +1,9 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:poetry/src/components/about_page.dart';
 import 'package:poetry/src/components/all_author_list.dart';
+import 'package:poetry/src/components/poem_reader.dart';
 import 'package:poetry/src/module/author_poem_list/provider/author_poem_list_provider.dart';
 import 'package:poetry/src/module/author_poem_list/view/author_poem_list_view.dart';
 import 'package:poetry/src/module/home/provider/home_provider.dart';
@@ -126,18 +128,23 @@ class Home extends ConsumerWidget {
               //   },
               // ),
               const Divider(),
-              ListTile(
-                leading: const Icon(Icons.settings, color: Colors.grey),
-                title: const Text("Settings"),
-                onTap: () {
-                  // Navigator.pushNamed(context, '/settings');
-                },
-              ),
+              // ListTile(
+              //   leading: const Icon(Icons.settings, color: Colors.grey),
+              //   title: const Text("Settings"),
+              //   onTap: () {
+              //     // Navigator.pushNamed(context, '/settings');
+              //   },
+              // ),
               ListTile(
                 leading: const Icon(Icons.info_outline, color: Colors.grey),
                 title: const Text("About"),
                 onTap: () {
                   // Navigator.pushNamed(context, '/about');
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => AboutPage(),
+                      ));
                 },
               ),
             ],
@@ -289,97 +296,16 @@ class Home extends ConsumerWidget {
                                         foregroundColor: Colors.blue.shade700,
                                       ),
                                       onPressed: () {
-                                        showModalBottomSheet(
-                                          context: context,
-                                          isScrollControlled: true,
-                                          backgroundColor: Colors.white,
-                                          shape: const RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.vertical(
-                                                top: Radius.circular(24)),
-                                          ),
-                                          builder: (context) {
-                                            return DraggableScrollableSheet(
-                                              expand: false,
-                                              initialChildSize: 0.9,
-                                              minChildSize: 0.6,
-                                              maxChildSize: 0.95,
-                                              builder: (_, controller) =>
-                                                  Padding(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                        horizontal: 20,
-                                                        vertical: 16),
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    // Drag Handle
-                                                    Center(
-                                                      child: Container(
-                                                        width: 40,
-                                                        height: 4,
-                                                        margin: const EdgeInsets
-                                                            .only(bottom: 16),
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          color:
-                                                              Colors.grey[400],
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(2),
-                                                        ),
-                                                      ),
-                                                    ),
-
-                                                    // Title
-                                                    Text(
-                                                      poem.title ?? "Untitled",
-                                                      style: const TextStyle(
-                                                        fontSize: 24,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                      ),
-                                                    ),
-                                                    const SizedBox(height: 6),
-
-                                                    // Author
-                                                    Text(
-                                                      "by ${poem.author ?? "Unknown"}",
-                                                      style: TextStyle(
-                                                        fontSize: 16,
-                                                        fontStyle:
-                                                            FontStyle.italic,
-                                                        color: Colors.grey[700],
-                                                      ),
-                                                    ),
-                                                    const SizedBox(height: 20),
-
-                                                    // Poem body (scrollable)
-                                                    Expanded(
-                                                      child: ListView(
-                                                        controller: controller,
-                                                        children: [
-                                                          Text(
-                                                            poem.lines?.join(
-                                                                    "\n") ??
-                                                                "",
-                                                            style:
-                                                                const TextStyle(
-                                                              fontSize: 18,
-                                                              height: 1.6,
-                                                              fontFamily:
-                                                                  "serif", // gives a book-like feel
-                                                            ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
+                                        Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  PoemAudioReaderPage(
+                                                author: poem.author!,
+                                                lines: poem.lines!,
+                                                title: poem.title!,
                                               ),
-                                            );
-                                          },
-                                        );
+                                            ));
                                       },
                                       child: const Text(
                                         "See more →",
